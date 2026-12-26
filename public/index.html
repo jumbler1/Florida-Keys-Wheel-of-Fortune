@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Florida Keys Wheel of Fortune</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="tropical-bg">
+    <div class="palm left">🌴</div>
+    <div class="palm right">🌴</div>
+    <div class="sun"></div>
+  </div>
+
+  <div class="app-container">
+    <header class="game-header">
+      <h1>🌺 Florida Keys Wheel of Fortune 🌺</h1>
+      <div class="header-actions">
+        <span id="whoami-badge" class="badge hidden"></span>
+        <button id="btn-reset-lobby" class="btn-small" onclick="resetGame()">Reset Game</button>
+      </div>
+    </header>
+
+    <!-- LOBBY VIEW -->
+    <section id="lobby-view" class="panel lobby-panel">
+      <h2>Who is playing today?</h2>
+      <p class="subtitle">Click your name to join! Play with 2 or 3 players.</p>
+      <div class="name-buttons">
+        <button class="btn-player" id="join-Jarrett" onclick="joinAs('Jarrett')">
+          <span class="emoji">🦩</span> Jarrett
+        </button>
+        <button class="btn-player" id="join-Quinn" onclick="joinAs('Quinn')">
+          <span class="emoji">🐢</span> Quinn
+        </button>
+        <button class="btn-player" id="join-Brad" onclick="joinAs('Brad')">
+          <span class="emoji">🦈</span> Brad
+        </button>
+      </div>
+      <div id="lobby-status" class="lobby-status">Waiting for players...</div>
+      <button id="btn-start-game" class="btn-giant btn-start hidden" onclick="startGame()">
+        🎉 START GAME 🎉
+      </button>
+    </section>
+
+    <!-- GAME VIEW -->
+    <main id="game-view" class="hidden">
+      <!-- Scoreboard -->
+      <section class="scoreboard" id="scoreboard"></section>
+
+      <!-- Status Banner -->
+      <div class="status-banner" id="status-banner">Waiting...</div>
+
+      <!-- Category & Puzzle Board -->
+      <section class="board-wrapper">
+        <div class="category-pill" id="category-pill">CATEGORY</div>
+        <div class="puzzle-board" id="puzzle-board"></div>
+      </section>
+
+      <!-- Solve Input Overlay (Onscreen Keyboard Powered) -->
+      <section id="solve-box" class="solve-box hidden">
+        <div class="solve-label">Your Solve Attempt:</div>
+        <div class="solve-display" id="solve-display"></div>
+        <div class="solve-controls">
+          <button class="btn-large btn-danger" onclick="solveBackspace()">⌫ BACKSPACE</button>
+          <button class="btn-large btn-secondary" onclick="solveSpace()">⎵ SPACE</button>
+          <button class="btn-large btn-cancel" onclick="cancelAction()">CANCEL</button>
+          <button class="btn-large btn-confirm" onclick="submitSolve()">✅ SUBMIT SOLVE</button>
+        </div>
+      </section>
+
+      <!-- Action Area: Wheel + Big Buttons -->
+      <section class="play-area">
+        <div class="wheel-section">
+          <div class="wheel-pointer">▼</div>
+          <canvas id="wheel-canvas" width="320" height="320"></canvas>
+        </div>
+
+        <div class="controls-section">
+          <button id="btn-spin" class="btn-giant btn-spin" onclick="spinWheel()">
+            🎡 SPIN WHEEL
+          </button>
+          <button id="btn-buy-vowel" class="btn-giant btn-vowel" onclick="enterBuyVowel()">
+            🅰️ BUY VOWEL ($250)
+          </button>
+          <button id="btn-solve" class="btn-giant btn-solve" onclick="enterSolve()">
+            💡 SOLVE PUZZLE
+          </button>
+          <button id="btn-cancel-vowel" class="btn-large btn-cancel hidden" onclick="cancelAction()">
+            ↩ CANCEL
+          </button>
+          <button id="btn-next-round" class="btn-giant btn-start hidden" onclick="nextRound()">
+            🌴 NEXT ROUND 🌴
+          </button>
+        </div>
+      </section>
+
+      <!-- Onscreen Mouse-Friendly Keyboard -->
+      <section class="keyboard-section">
+        <div class="keyboard-row" id="kb-row-1"></div>
+        <div class="keyboard-row" id="kb-row-2"></div>
+        <div class="keyboard-row" id="kb-row-3"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
