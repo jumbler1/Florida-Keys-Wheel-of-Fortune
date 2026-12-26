@@ -3,6 +3,12 @@ let myName = null;
 let currentState = null;
 let solveBuffer = '';
 
+socket.on('connect', () => {
+  if (myName) {
+    socket.emit('rejoinGame', myName);
+  }
+});
+
 const VOWELS = ['A', 'E', 'I', 'O', 'U'];
 const KB_ROWS = [
   ['Q','W','E','R','T','Y','U','I','O','P'],
